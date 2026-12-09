@@ -1,6 +1,8 @@
 import { LinkItem, AsyncState } from './types';
 import { isValidUrl, generateShortCode } from './validator';
 import { getLinks, saveLinkAsync } from './storage';
+import './style.css';
+
 
 // --- Роутинг для редиректа ---
 function checkRedirect() {
@@ -43,10 +45,10 @@ function renderList() {
   const sortedLinks = [...links].sort((a, b) => b.createdAt - a.createdAt);
   
   listContainer.innerHTML = sortedLinks.map(link => `
-    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 4px;">
+    <div style="border: 1px solid #939393; padding: 10px; margin: 10px 0; border-radius: 4px;">
       <p><strong>Короткая:</strong> <a href="#go/${link.shortCode}" target="_blank">${window.location.origin}${window.location.pathname}#go/${link.shortCode}</a></p>
       <p><strong>Оригинал:</strong> ${link.originalUrl}</p>
-      <p><strong>Переходов:</strong> ${link.clicks}</p>
+      <p><strong>Переходов по ссылке:</strong> ${link.clicks}</p>
     </div>
   `).join('');
 }

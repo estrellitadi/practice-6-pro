@@ -1,0 +1,21 @@
+{
+  "name": "practice-6-pro",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Сокращатель ссылок",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/estrellitadi/practice-6-pro.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.3.0"
+  }
+}
