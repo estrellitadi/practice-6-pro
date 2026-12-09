@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сокращатель ссылок</title>
+</head>
+<body>
+  <h1>Сокращатель ссылок</h1>
+  
+  <form id="linkForm">
+    <input type="text" id="urlInput" placeholder="https://example.com/very-long-url" required style="width: 300px; padding: 8px;" />
+    <button type="submit" style="padding: 8px 16px;">Сократить</button>
+  </form>
+
+  <div id="loader" style="display: none; color: blue; margin: 10px 0;">Сохранение...</div>
+  <div id="errorMsg" style="color: red; margin: 10px 0;"></div>
+
+  <hr />
+  <h2>Ваши ссылки</h2>
+  <div id="linkList"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
