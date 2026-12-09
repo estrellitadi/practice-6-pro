@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --bg: #f6f7fb;
+  --bg: #bec8f4ba;
   --surface: #ffffff;
   --surface-soft: #f1f3f9;
   --border: #e5e7f0;
@@ -305,3 +305,25 @@ button:disabled {
   background: var(--danger-bg);
   color: var(--danger-text);
 }
+
+.link-card {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.form-inline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+#linkList > div {
+  border: 1.5px solid #ebeaec !important;
+  border-radius: 14px;
+  background: #ebeaec;
+  padding: 14px 16px !important;
+}
+
+

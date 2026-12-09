@@ -3,6 +3,10 @@ import { isValidUrl, generateShortCode } from './validator';
 import { getLinks, saveLinkAsync } from './storage';
 import './style.css';
 
+function buildShortUrl(shortCode: string): string {
+  return `${window.location.origin}${window.location.pathname}#go/${shortCode}`;
+}
+
 
 // --- Роутинг для редиректа ---
 function checkRedirect() {
@@ -41,17 +45,18 @@ function renderState() {
 
 function renderList() {
   const links = getLinks();
-  // Работа с коллекциями: сортировка по дате создания (новые сверху)
   const sortedLinks = [...links].sort((a, b) => b.createdAt - a.createdAt);
-  
+
   listContainer.innerHTML = sortedLinks.map(link => `
-    <div style="border: 1px solid #939393; padding: 10px; margin: 10px 0; border-radius: 4px;">
+    <div style="border: 1px solid #939393; padding: 10px; margin: 10px 0;">
       <p><strong>Короткая:</strong> <a href="#go/${link.shortCode}" target="_blank">${window.location.origin}${window.location.pathname}#go/${link.shortCode}</a></p>
       <p><strong>Оригинал:</strong> ${link.originalUrl}</p>
       <p><strong>Переходов по ссылке:</strong> ${link.clicks}</p>
     </div>
   `).join('');
 }
+
+
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
