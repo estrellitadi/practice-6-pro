@@ -9,17 +9,17 @@
   <div class="container">
     <h1>Сокращатель ссылок</h1>
     
-    <form id="linkForm" class="url-form">
+    <div class="url-form">
       <input type="text" id="urlInput" class="url-input" placeholder="https://example.com/very-long-url" required />
       <button type="submit" class="submit-btn">Сократить</button>
-    </form>
+    </div>
 
     <div id="loader" class="loader">Сохранение...</div>
     <div id="errorMsg" class="error-msg"></div>
 
     <hr class="divider" />
     <h2>Ваши ссылки</h2>
-    <div id="linkList" class="link-list"></div>
+    <div id="linkList"></div>
   </div>
 
   <script type="module" src="/src/main.ts"></script>

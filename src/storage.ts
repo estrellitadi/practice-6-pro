@@ -36,7 +36,7 @@ export function incrementClicks(shortCode: string): void {
   }
 }
 
-// Бонусная функция для защиты проекта
+// Удаление ссылки по идентификатору
 export function deleteLink(id: string): void {
   const links = getLinks().filter(link => link.id !== id);
   saveLinksToStorage(links);
