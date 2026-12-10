@@ -6,19 +6,21 @@
   <title>Сокращатель ссылок</title>
 </head>
 <body>
-  <h1>Сокращатель ссылок</h1>
-  
-  <form id="linkForm">
-    <input type="text" id="urlInput" placeholder="https://example.com/very-long-url" required style="width: 300px; padding: 8px;" />
-    <button type="submit" style="padding: 8px 16px;">Сократить</button>
-  </form>
+  <div class="container">
+    <h1>Сокращатель ссылок</h1>
+    
+    <form id="linkForm" class="url-form">
+      <input type="text" id="urlInput" class="url-input" placeholder="https://example.com/very-long-url" required />
+      <button type="submit" class="submit-btn">Сократить</button>
+    </form>
 
-  <div id="loader" style="display: none; color: rgb(136, 0, 255); margin: 10px 0;">Сохранение...</div>
-  <div id="errorMsg" style="color: red; margin: 10px 0;"></div>
+    <div id="loader" class="loader">Сохранение...</div>
+    <div id="errorMsg" class="error-msg"></div>
 
-  <hr />
-  <h2>Ваши ссылки</h2>
-  <div id="linkList"></div>
+    <hr class="divider" />
+    <h2>Ваши ссылки</h2>
+    <div id="linkList" class="link-list"></div>
+  </div>
 
   <script type="module" src="/src/main.ts"></script>
 </body>

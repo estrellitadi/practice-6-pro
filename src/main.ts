@@ -1,12 +1,7 @@
 import { LinkItem, AsyncState } from './types';
-import { isValidUrl, generateShortCode } from './validator';
-import { getLinks, saveLinkAsync } from './storage';
+import { isValidUrl, generateUniqueShortCode } from './validator';
+import { getLinks, saveLinkAsync, incrementClicks, deleteLink } from './storage';
 import './style.css';
-
-function buildShortUrl(shortCode: string): string {
-  return `${window.location.origin}${window.location.pathname}#go/${shortCode}`;
-}
-
 
 // --- Роутинг для редиректа ---
 function checkRedirect() {
@@ -17,11 +12,10 @@ function checkRedirect() {
     const target = links.find(l => l.shortCode === code);
     
     if (target) {
-      target.clicks += 1;
-      localStorage.setItem('shortened_links', JSON.stringify(links));
+      incrementClicks(code); // Делегируем работу со storage модулю storage
       window.location.href = target.originalUrl;
     } else {
-      alert('Ссылка не найдена');
+      alert('Ссылка не найдена или была удалена');
       window.location.hash = '';
     }
   }
@@ -47,16 +41,33 @@ function renderList() {
   const links = getLinks();
   const sortedLinks = [...links].sort((a, b) => b.createdAt - a.createdAt);
 
+  if (sortedLinks.length === 0) {
+    listContainer.innerHTML = '<p class="empty-message">Пока нет созданных ссылок</p>';
+    return;
+  }
+
   listContainer.innerHTML = sortedLinks.map(link => `
-    <div style="border: 1px solid #939393; padding: 10px; margin: 10px 0;">
-      <p><strong>Короткая:</strong> <a href="#go/${link.shortCode}" target="_blank">${window.location.origin}${window.location.pathname}#go/${link.shortCode}</a></p>
-      <p><strong>Оригинал:</strong> ${link.originalUrl}</p>
-      <p><strong>Переходов по ссылке:</strong> ${link.clicks}</p>
+    <div class="link-card">
+      <div class="link-info">
+        <p><strong>Короткая:</strong> <a href="#go/${link.shortCode}" target="_blank" class="short-url">${window.location.origin}${window.location.pathname}#go/${link.shortCode}</a></p>
+        <p><strong>Оригинал:</strong> <span class="original-url">${link.originalUrl}</span></p>
+        <p><strong>Переходов:</strong> ${link.clicks}</p>
+      </div>
+      <button class="delete-btn" data-id="${link.id}">Удалить</button>
     </div>
   `).join('');
+
+  // Навешиваем обработчики на кнопки удаления
+  document.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = (e.target as HTMLButtonElement).dataset.id;
+      if (id) {
+        deleteLink(id);
+        renderList();
+      }
+    });
+  });
 }
-
-
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -70,10 +81,11 @@ form.addEventListener('submit', async (e) => {
   currentState = 'loading';
   renderState();
 
+  const existingLinks = getLinks();
   const newLink: LinkItem = {
     id: crypto.randomUUID(),
     originalUrl: rawUrl,
-    shortCode: generateShortCode(),
+    shortCode: generateUniqueShortCode(existingLinks), // Используем безопасную генерацию
     createdAt: Date.now(),
     clicks: 0
   };
